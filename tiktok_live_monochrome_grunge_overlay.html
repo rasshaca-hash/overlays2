@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Live Samurai Zen Monochrome Overlay</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Outfit & Space Grotesk untuk tampilan modern chill -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --ink-black: #0a0a0a;
+            --charcoal: #262626;
+            --mist-grey: #a3a3a3;
+            --paper-white: #f5f5f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        /* Tipografi Modern & Chill */
+        .font-samurai-main {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .font-samurai-sub {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+        }
+
+        /* Tekstur Kertas Washi & Tinta Monokrom */
+        .paper-texture {
+            background-color: #f4f4f4;
+            background-image: 
+                radial-gradient(ellipse at center, rgba(255,255,255,0.96) 35%, rgba(212,212,212,0.72) 72%, rgba(16,16,16,0.96) 100%),
+                repeating-radial-gradient(circle at 20% 35%, rgba(0,0,0,0.025) 0, rgba(0,0,0,0.025) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 2px, transparent 2px, transparent 6px);
+        }
+
+        /* =====================================================================
+           ANIMASI TIPOGRAFI PER HURUF (KINETIC CHILL WAVE + SHIMMER)
+           ===================================================================== */
+        .kinetic-word {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .kinetic-char {
+            display: inline-block;
+            will-change: transform, opacity, filter;
+            animation: 
+                charReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+                charZenWave 4.6s ease-in-out infinite;
+            animation-delay: calc(var(--char-index) * 55ms), calc(0.85s + var(--char-index) * 140ms);
+        }
+
+        @keyframes charReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.92);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        @keyframes charZenWave {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                text-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            }
+            35% {
+                transform: translateY(-6px) rotate(-1.2deg);
+                text-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+            }
+            70% {
+                transform: translateY(3px) rotate(0.8deg);
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            }
+        }
+
+        /* Animasi Subjudul Mengambang & Bernapas */
+        .animate-sub-zen {
+            animation: subZenPulse 5.5s ease-in-out infinite;
+        }
+
+        @keyframes subZenPulse {
+            0%, 100% {
+                letter-spacing: 0.28em;
+                opacity: 0.82;
+                transform: translateY(0px);
+            }
+            50% {
+                letter-spacing: 0.34em;
+                opacity: 1;
+                transform: translateY(-3px);
+            }
+        }
+
+        /* =====================================================================
+           ANIMASI ATMOSFER SAMURAI ZEN (ENSO, MIST, BINGKAI TINTA)
+           ===================================================================== */
+        @keyframes ensoRotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.03); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes ensoRotateReverse {
+            0% { transform: rotate(360deg) scale(0.97); }
+            50% { transform: rotate(180deg) scale(1.01); }
+            100% { transform: rotate(0deg) scale(0.97); }
+        }
+
+        @keyframes mistDriftLeft {
+            0%, 100% { transform: translateX(-4%) translateY(0%) scale(1.05); opacity: 0.38; }
+            50% { transform: translateX(4%) translateY(-2%) scale(1.1); opacity: 0.55; }
+        }
+
+        @keyframes mistDriftRight {
+            0%, 100% { transform: translateX(4%) translateY(1%) scale(1.08); opacity: 0.32; }
+            50% { transform: translateX(-4%) translateY(-1%) scale(1.02); opacity: 0.48; }
+        }
+
+        @keyframes inkBreathe {
+            0%, 100% { transform: scale(1.02); }
+            50% { transform: scale(1.045); }
+        }
+
+        @keyframes stampFloat {
+            0%, 100% { transform: translateY(0px); opacity: 0.72; }
+            50% { transform: translateY(-5px); opacity: 0.95; }
+        }
+
+        .animate-enso-cw {
+            animation: ensoRotate 36s linear infinite;
+            transform-origin: center;
+        }
+
+        .animate-enso-ccw {
+            animation: ensoRotateReverse 48s linear infinite;
+            transform-origin: center;
+        }
+
+        .animate-mist-1 {
+            animation: mistDriftLeft 14s ease-in-out infinite;
+        }
+
+        .animate-mist-2 {
+            animation: mistDriftRight 18s ease-in-out infinite;
+        }
+
+        .animate-ink-breathe {
+            animation: inkBreathe 9s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        .animate-stamp {
+            animation: stampFloat 6s ease-in-out infinite;
+        }
+
+        /* Stage Aspect Ratio Handling */
+        #stage-wrapper {
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ratio-9-16 {
+            width: min(100vw, calc(100vh * 9 / 16));
+            height: min(100vh, calc(100vw * 16 / 9));
+        }
+
+        .ratio-16-9 {
+            width: min(100vw, calc(100vh * 16 / 9));
+            height: min(100vh, calc(100vw * 9 / 16));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #18181b; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    </style>
+</head>
+<body class="flex items-center justify-center w-screen h-screen bg-neutral-950 relative">
+
+    <!-- Filter SVG Grunge Halus dengan Margin Luas (Zero-Bug / Anti Terpotong) -->
+    <svg class="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
+        <defs>
+            <filter id="sumi-ink-edge" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1400">
+                <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="9" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+                <feMorphology operator="dilate" radius="1.2" in="displaced" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- =========================================================================
+         STAGE UTAMA OVERLAY / SCREEN PAGE
+         ========================================================================= -->
+    <main id="stage-wrapper" class="ratio-9-16 relative overflow-hidden shadow-2xl border border-neutral-800 bg-black flex items-center justify-center">
+        
+        <!-- 1. Latar Tekstur Kertas Washi & Vignette Monokrom -->
+        <div id="paper-bg" class="absolute inset-0 paper-texture transition-opacity duration-500"></div>
+
+        <!-- 2. Latar Preview Kamera / Gameplay (Khusus Scene Live) -->
+        <div id="live-camera-preview" class="hidden absolute inset-0 bg-gradient-to-b from-neutral-900 via-neutral-950 to-black flex flex-col items-center justify-center">
+            <div class="text-center opacity-35 px-6">
+                <i data-lucide="video" class="w-11 h-11 mx-auto mb-2 text-white"></i>
+                <p class="text-xs uppercase tracking-widest font-semibold text-neutral-300">Area Kamera / Gameplay TikTok Live</p>
+                <p class="text-[11px] text-neutral-400 mt-1">Pilih "Chroma Hijau" atau "Transparan" di panel untuk OBS / Live Studio</p>
+            </div>
+        </div>
+
+        <!-- 3. Kabut Tinta / Volumetric Mist Bergerak Pelan -->
+        <div id="mist-layer" class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="animate-mist-1 absolute -inset-16 bg-[radial-gradient(circle_at_30%_65%,rgba(120,120,120,0.22),transparent_60%)] blur-2xl"></div>
+            <div class="animate-mist-2 absolute -inset-16 bg-[radial-gradient(circle_at_75%_35%,rgba(80,80,80,0.18),transparent_55%)] blur-2xl"></div>
+        </div>
+
+        <!-- 4. Bingkai Tinta Hitam-Abu Organik (Sesuai Referensi Gambar, Bersih Tanpa Garis Nyasar) -->
+        <div id="grunge-frame-layer" class="absolute inset-0 pointer-events-none overflow-hidden">
+            <svg id="heavy-ink-border" class="absolute inset-0 w-full h-full animate-ink-breathe" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <!-- Bingkai Atas -->
+                <path d="M-120,-120 L1120,-120 L1120,98 Q870,62 690,94 Q490,52 290,96 Q120,64 -120,112 Z" fill="#080808" filter="url(#sumi-ink-edge)" />
+                <!-- Bingkai Bawah -->
+                <path d="M-120,1120 L1120,1120 L1120,892 Q850,932 660,884 Q470,936 260,888 Q100,926 -120,880 Z" fill="#080808" filter="url(#sumi-ink-edge)" />
+                <!-- Bingkai Kiri -->
+                <path d="M-120,-120 L74,-120 Q48,250 80,500 Q44,750 76,1120 L-120,1120 Z" fill="#080808" opacity="0.93" filter="url(#sumi-ink-edge)" />
+                <!-- Bingkai Kanan -->
+                <path d="M1120,-120 L926,-120 Q952,250 920,500 Q956,750 924,1120 L1120,1120 Z" fill="#080808" opacity="0.93" filter="url(#sumi-ink-edge)" />
+            </svg>
+        </div>
+
+        <!-- 5. Lingkaran Kuas Zen Enso di Tengah Belakang Teks (Muncul pada Full Screen Pages) -->
+        <div id="enso-backdrop" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+            <svg class="w-[74%] max-w-[440px] aspect-square opacity-20" viewBox="0 0 400 400">
+                <!-- Lingkaran Enso Utama -->
+                <g class="animate-enso-cw">
+                    <path d="M 200 38 A 162 162 0 1 1 68 106" fill="none" stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-dasharray="780 95" />
+                    <path d="M 200 44 A 156 156 0 1 1 82 95" fill="none" stroke="#404040" stroke-width="4" stroke-linecap="round" stroke-dasharray="620 140" />
+                </g>
+                <!-- Lingkaran Dalam Tipis -->
+                <g class="animate-enso-ccw">
+                    <circle cx="200" cy="200" r="128" fill="none" stroke="#171717" stroke-width="1.5" stroke-dasharray="18 12 4 12" opacity="0.6" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- 6. CANVAS ANIMASI DAUN BAMBU & MAPLE JATUH + ANGIN KATANA + PERCIKAN TINTA -->
+        <canvas id="samurai-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-15"></canvas>
+
+        <!-- =====================================================================
+             SCENE 1: OFFLINE SCREEN (Dengan Huruf Beranimasi & Nuansa Zen)
+             ===================================================================== -->
+        <section id="scene-offline" class="scene-container relative z-20 flex flex-col items-center justify-center text-center px-8 w-full h-full">
+            <!-- Stempel Kaligrafi Vertikal Minimalis -->
+            <div class="animate-stamp mb-4 flex items-center gap-2 text-neutral-700">
+                <span class="w-6 h-[1px] bg-neutral-400"></span>
+                <span class="text-[11px] font-bold tracking-[0.35em] text-neutral-800 border border-neutral-800/40 px-2 py-0.5 rounded">静寂 • ZEN</span>
+                <span class="w-6 h-[1px] bg-neutral-400"></span>
+            </div>
+
+            <!-- Judul Utama dengan Animasi Per Huruf -->
+            <h1 id="offline-main-text" data-kinetic="OFFLINE" class="kinetic-word font-samurai-main text-neutral-950 text-5xl sm:text-6xl md:text-7xl leading-tight">
+                OFFLINE
+            </h1>
+            
+            <!-- Garis Katana Halus Pemisah -->
+            <div class="my-3.5 flex items-center justify-center gap-2 w-40">
+                <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-neutral-900/60"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-neutral-900"></span>
+                <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-neutral-900/60"></span>
+            </div>
+
+            <!-- Subjudul -->
+            <p id="offline-sub-text" class="animate-sub-zen font-samurai-sub text-neutral-700 text-xs sm:text-sm md:text-base">
+                UNTIL NEXT TIME
+            </p>
+            
+            <!-- Badge Username TikTok -->
+            <div class="mt-9 inline-flex items-center gap-2.5 px-5 py-2 bg-neutral-950 text-white rounded-full shadow-xl border border-neutral-700/60">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                <span class="tiktok-handle text-xs font-semibold tracking-[0.22em] uppercase">@USERNAME.LIVE</span>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SCENE 2: STARTING SOON SCREEN
+             ===================================================================== -->
+        <section id="scene-starting" class="scene-container hidden relative z-20 flex flex-col items-center justify-center text-center px-8 w-full h-full">
+            <div class="animate-stamp mb-4 flex items-center gap-2">
+                <span class="px-3.5 py-1 bg-neutral-950 text-white text-[10px] font-semibold tracking-[0.3em] uppercase rounded-full shadow">
+                    準備 • PREPARING
+                </span>
+            </div>
+            
+            <h1 id="starting-main-text" data-kinetic="STARTING SOON" class="kinetic-word font-samurai-main text-neutral-950 text-4xl sm:text-6xl md:text-7xl leading-tight">
+                STARTING SOON
+            </h1>
+
+            <div class="my-3.5 flex items-center justify-center gap-2 w-40">
+                <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-neutral-900/60"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-neutral-900"></span>
+                <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-neutral-900/60"></span>
+            </div>
+
+            <p id="starting-sub-text" class="animate-sub-zen font-samurai-sub text-neutral-700 text-xs sm:text-sm md:text-base">
+                CHILL & RELAX • STREAM AKAN DIMULAI
+            </p>
+
+            <!-- Kotak Countdown Timer Modern -->
+            <div class="mt-7">
+                <div class="bg-neutral-950/95 backdrop-blur-sm text-white px-8 py-3 rounded-2xl shadow-2xl border border-neutral-700">
+                    <span id="countdown-display" class="font-samurai-main text-3xl sm:text-4xl tracking-[0.2em] text-white">05:00</span>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-2 text-neutral-800 font-semibold text-xs tracking-[0.22em] uppercase">
+                <span>FOLLOW</span>
+                <span class="opacity-40">•</span>
+                <span class="tiktok-handle">@USERNAME.LIVE</span>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SCENE 3: BE RIGHT BACK (BRB) SCREEN
+             ===================================================================== -->
+        <section id="scene-brb" class="scene-container hidden relative z-20 flex flex-col items-center justify-center text-center px-8 w-full h-full">
+            <div class="animate-stamp mb-4 flex items-center gap-2">
+                <span class="px-3.5 py-1 bg-neutral-950 text-white text-[10px] font-semibold tracking-[0.3em] uppercase rounded-full shadow">
+                    休憩 • PAUSE
+                </span>
+            </div>
+
+            <h1 id="brb-main-text" data-kinetic="BE RIGHT BACK" class="kinetic-word font-samurai-main text-neutral-950 text-4xl sm:text-6xl md:text-7xl leading-tight">
+                BE RIGHT BACK
+            </h1>
+
+            <div class="my-3.5 flex items-center justify-center gap-2 w-40">
+                <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-neutral-900/60"></span>
+                <span class="w-1.5 h-1.5 rotate-45 bg-neutral-900"></span>
+                <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-neutral-900/60"></span>
+            </div>
+
+            <p id="brb-sub-text" class="animate-sub-zen font-samurai-sub text-neutral-700 text-xs sm:text-sm md:text-base">
+                ISTIRAHAT SEBENTAR • JANGAN KEMANA-MANA
+            </p>
+
+            <div class="mt-8 inline-flex items-center gap-2 px-5 py-2 bg-neutral-950 text-white rounded-full shadow-xl">
+                <span class="tiktok-handle text-xs font-semibold tracking-[0.22em] uppercase">@USERNAME.LIVE</span>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SCENE 4: IN-GAME / MAIN LIVE OVERLAY (Bingkai Pinggir + Daun Gugur Halus)
+             ===================================================================== -->
+        <section id="scene-live" class="scene-container hidden relative z-20 w-full h-full flex flex-col justify-between p-4 sm:p-6 pointer-events-none">
+            
+            <!-- HEADER OVERLAY -->
+            <div class="flex flex-wrap items-start justify-between gap-2 w-full pt-2">
+                <!-- Kiri Atas: Badge LIVE Samurai Zen -->
+                <div class="flex items-center gap-2.5 bg-neutral-950/90 backdrop-blur-md text-white px-4 py-2 rounded-full border border-white/15 shadow-lg">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                    </span>
+                    <span class="font-samurai-sub text-[11px] text-white">LIVE</span>
+                    <span class="text-neutral-600">|</span>
+                    <span class="tiktok-handle text-xs font-semibold tracking-[0.16em] uppercase">@USERNAME.LIVE</span>
+                </div>
+
+                <!-- Kanan Atas: Top Supporter -->
+                <div class="bg-white/95 backdrop-blur-md text-neutral-950 px-4 py-1.5 rounded-2xl border border-neutral-900/20 shadow-lg text-right">
+                    <div class="text-[9px] font-bold uppercase tracking-[0.2em] text-neutral-500 flex items-center justify-end gap-1">
+                        <i data-lucide="crown" class="w-3 h-3 text-neutral-900"></i> TOP SUPPORTER
+                    </div>
+                    <div id="live-top-gifter" class="font-samurai-sub text-xs font-bold text-neutral-950 truncate max-w-[150px] tracking-wider">
+                        @Sultan_Tinta
+                    </div>
+                </div>
+            </div>
+
+            <!-- TENGAH: AREA BERSIH UNTUK GAMEPLAY / KAMERA -->
+            <div class="relative flex-1 my-4 flex items-center justify-center">
+                <div class="absolute top-0 left-0 w-5 h-5 border-t border-l border-white/30 rounded-tl-md"></div>
+                <div class="absolute top-0 right-0 w-5 h-5 border-t border-r border-white/30 rounded-tr-md"></div>
+                <div class="absolute bottom-0 left-0 w-5 h-5 border-b border-l border-white/30 rounded-bl-md"></div>
+                <div class="absolute bottom-0 right-0 w-5 h-5 border-b border-r border-white/30 rounded-br-md"></div>
+            </div>
+
+            <!-- FOOTER OVERLAY: Goal Bar & Ticker -->
+            <div class="w-full pb-2 space-y-2">
+                <div class="bg-neutral-950/90 backdrop-blur-md border border-white/15 p-3 rounded-2xl shadow-2xl">
+                    <div class="flex justify-between items-center text-xs font-semibold mb-1.5 px-0.5">
+                        <span id="live-goal-title" class="font-samurai-sub text-[11px] text-white uppercase flex items-center gap-1.5">
+                            <i data-lucide="wind" class="w-3.5 h-3.5 text-white"></i> TAP LIKE GOAL
+                        </span>
+                        <span id="live-goal-counter" class="font-mono text-xs text-neutral-300 font-semibold">7.5K / 10K</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-neutral-800 rounded-full overflow-hidden p-0.5">
+                        <div id="live-goal-fill" class="h-full bg-white rounded-full transition-all duration-700 ease-out relative" style="width: 75%;">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-neutral-300/70 to-transparent animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 text-neutral-950 px-3.5 py-1.5 rounded-full border border-neutral-900/15 flex items-center justify-between text-[10px] font-semibold tracking-[0.15em] uppercase">
+                    <span id="live-ticker-text" class="truncate">TERIMA KASIH SUDAH MAMPIR • CHILL & TAP LAYAR</span>
+                    <span class="ml-2 px-2 py-0.5 bg-neutral-950 text-white rounded-full text-[9px] font-bold shrink-0">侍 ZEN</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         TOMBOL FLOATING CLEAN MODE
+         ========================================================================= -->
+    <button id="toggle-panel-btn" title="Buka/Sembunyikan Panel Kontrol (Tekan H)" class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-white text-neutral-950 hover:bg-neutral-200 font-bold text-xs px-4 py-2.5 rounded-full shadow-2xl border-2 border-neutral-950 transition-transform active:scale-95">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        <span id="toggle-btn-label">Sembunyikan UI</span>
+    </button>
+
+    <!-- =========================================================================
+         PANEL KONTROL INTERAKTIF
+         ========================================================================= -->
+    <aside id="control-panel" class="fixed top-4 left-4 z-40 w-[calc(100vw-2rem)] sm:w-80 max-h-[85vh] overflow-y-auto bg-neutral-900/95 backdrop-blur-md border border-neutral-700 rounded-2xl p-4 shadow-2xl text-white transition-all duration-300">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
+            <div>
+                <h2 class="text-sm font-black tracking-wider uppercase flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 bg-white inline-block rotate-45"></span>
+                    Samurai Zen Overlay
+                </h2>
+                <p class="text-[11px] text-neutral-400">Monochrome Ink & Falling Leaves</p>
+            </div>
+            <button id="fullscreen-btn" title="Layar Penuh" class="p-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-neutral-200">
+                <i data-lucide="maximize" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- 1. PILIH SCENE -->
+        <div class="mb-4">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">1. Pilih Scene / Layar</label>
+            <div class="grid grid-cols-2 gap-2">
+                <button data-scene="offline" class="scene-btn bg-white text-neutral-950 font-bold text-xs py-2 px-2.5 rounded-xl border border-white transition">
+                    Offline Screen
+                </button>
+                <button data-scene="starting" class="scene-btn bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2.5 rounded-xl border border-neutral-700 transition">
+                    Starting Soon
+                </button>
+                <button data-scene="brb" class="scene-btn bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2.5 rounded-xl border border-neutral-700 transition">
+                    Be Right Back
+                </button>
+                <button data-scene="live" class="scene-btn bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2.5 rounded-xl border border-neutral-700 transition">
+                    In-Game / Live
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. RASIO & LATAR -->
+        <div class="mb-4">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-2">2. Rasio & Latar Overlay</label>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <button id="ratio-vertical-btn" class="bg-white text-neutral-950 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> 9:16 TikTok
+                </button>
+                <button id="ratio-horizontal-btn" class="bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5">
+                    <i data-lucide="monitor" class="w-3.5 h-3.5"></i> 16:9 Wide
+                </button>
+            </div>
+
+            <!-- Intensitas Daun & Angin -->
+            <div class="mt-2 pt-2 border-t border-neutral-800">
+                <div class="flex justify-between text-[11px] text-neutral-400 mb-1">
+                    <span>Intensitas Daun Gugur & Angin</span>
+                    <span id="leaf-count-label" class="text-white font-semibold">Sedang</span>
+                </div>
+                <input type="range" id="input-leaf-density" min="15" max="85" value="45" class="w-full accent-white">
+            </div>
+
+            <!-- Mode Background khusus In-Game Live -->
+            <div id="live-bg-options" class="hidden mt-2 pt-2 border-t border-neutral-800">
+                <span class="block text-[10px] text-neutral-400 mb-1.5">Latar Tengah (Scene Live):</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button data-bg="preview" class="bg-mode-btn bg-neutral-700 text-white text-[11px] py-1.5 rounded-lg font-semibold">Gelap</button>
+                    <button data-bg="green" class="bg-mode-btn bg-neutral-800 text-neutral-300 text-[11px] py-1.5 rounded-lg font-semibold">Chroma Hijau</button>
+                    <button data-bg="transparent" class="bg-mode-btn bg-neutral-800 text-neutral-300 text-[11px] py-1.5 rounded-lg font-semibold">Transparan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. KUSTOMISASI TEKS & TIMER -->
+        <div class="space-y-3 border-t border-neutral-800 pt-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-neutral-400">3. Edit Teks & Timer</label>
+            
+            <div>
+                <span class="text-[11px] text-neutral-400 block mb-1">Username TikTok</span>
+                <input type="text" id="input-username" value="@USERNAME.LIVE" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-white">
+            </div>
+
+            <div id="custom-fields-container" class="space-y-2.5"></div>
+
+            <div id="timer-controls" class="hidden pt-1">
+                <span class="text-[11px] text-neutral-400 block mb-1">Timer Hitung Mundur (Menit)</span>
+                <div class="flex gap-2">
+                    <input type="number" id="input-minutes" value="5" min="1" max="60" class="w-20 bg-neutral-800 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+                    <button id="reset-timer-btn" class="flex-1 bg-white text-neutral-950 font-bold text-xs py-1.5 px-3 rounded-lg hover:bg-neutral-200">
+                        Set & Mulai Timer
+                    </button>
+                </div>
+            </div>
+
+            <div id="live-controls" class="hidden space-y-2 pt-1">
+                <div>
+                    <span class="text-[11px] text-neutral-400 block mb-1">Top Supporter / Gifter</span>
+                    <input type="text" id="input-gifter" value="@Sultan_Tinta" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                </div>
+                <div>
+                    <span class="text-[11px] text-neutral-400 block mb-1">Persentase Goal Bar (<span id="goal-percent-label">75%</span>)</span>
+                    <input type="range" id="input-goal-percent" min="5" max="100" value="75" class="w-full accent-white">
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-neutral-800 text-[10px] text-neutral-400 leading-relaxed">
+            💡 <strong>Tips:</strong> Klik <b>"Sembunyikan UI"</b> (atau tekan tombol <b>H</b>) agar bersih saat direkam atau dipakai di TikTok Live Studio / OBS.
+        </div>
+    </aside>
+
+    <script>
+        lucide.createIcons();
+
+        // =========================================================================
+        // 1. FUNGSI KINETIC TYPOGRAPHY (ANIMASI PER HURUF YANG HIDUP & CHILL)
+        // =========================================================================
+        function applyKineticText(element, text) {
+            if (!element) return;
+            element.dataset.kinetic = text;
+            element.innerHTML = '';
+            const chars = Array.from(text);
+            chars.forEach((char, idx) => {
+                const span = document.createElement('span');
+                span.className = 'kinetic-char';
+                span.style.setProperty('--char-index', idx);
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                element.appendChild(span);
+            });
+        }
+
+        // Terapkan kinetic typography pada semua judul utama
+        document.querySelectorAll('[data-kinetic]').forEach(el => {
+            applyKineticText(el, el.dataset.kinetic);
+        });
+
+        // =========================================================================
+        // 2. CANVAS SAMURAI ATMOSPHERE: DAUN BAMBU/MAPLE GUGUR, ANGIN KATANA & TINTA
+        // =========================================================================
+        const canvas = document.getElementById('samurai-canvas');
+        const ctx = canvas.getContext('2d');
+        const stage = document.getElementById('stage-wrapper');
+
+        let leaves = [];
+        let inkDots = [];
+        let windArcs = [];
+        let currentScene = 'offline';
+        let targetLeafCount = 45;
+
+        function resizeCanvas() {
+            const rect = stage.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initAtmosphere();
+        });
+
+        // Kelas Daun Bambu & Maple Monokrom (Putih, Abu-abu, Hitam Sumi-e)
+        class SamuraiLeaf {
+            constructor(initial = false) {
+                this.reset(initial);
+            }
+
+            reset(initial = false) {
+                // Muncul dari atas atau sisi kiri atas tertiup angin sepoi
+                this.x = initial ? Math.random() * canvas.width : (Math.random() * canvas.width * 1.2 - canvas.width * 0.15);
+                this.y = initial ? Math.random() * canvas.height : -25 - Math.random() * 80;
+                
+                this.size = Math.random() * 11 + 6; // Ukuran daun 6px - 17px
+                this.type = Math.random() > 0.35 ? 'bamboo' : 'maple'; // 65% daun bambu panjang, 35% kelopak maple
+                
+                // Kecepatan jatuh lambat & chill
+                this.speedY = Math.random() * 0.85 + 0.45;
+                this.speedX = Math.random() * 0.75 + 0.25; // Hembusan angin lembut ke kanan
+                
+                // Ayunan & rotasi 3D
+                this.swayAmp = Math.random() * 1.4 + 0.5;
+                this.swayFreq = Math.random() * 0.025 + 0.01;
+                this.swayPhase = Math.random() * Math.PI * 2;
+                
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.035;
+                this.flipPhase = Math.random() * Math.PI * 2;
+                this.flipSpeed = Math.random() * 0.04 + 0.015;
+
+                // Palet warna monokrom (Hitam Tinta, Abu Batu, Putih Kabut)
+                const shadePick = Math.random();
+                if (shadePick < 0.52) {
+                    this.shade = 'dark'; // Hitam sumi-e
+                } else if (shadePick < 0.82) {
+                    this.shade = 'grey'; // Abu-abu
+                } else {
+                    this.shade = 'light'; // Putih / abu terang
+                }
+                this.alpha = Math.random() * 0.55 + 0.35;
+            }
+
+            update(time) {
+                // Gelombang angin global yang tenang
+                const globalWind = Math.sin(time * 0.008) * 0.35;
+                this.y += this.speedY;
+                this.x += this.speedX + globalWind + Math.sin(time * this.swayFreq + this.swayPhase) * this.swayAmp;
+                
+                this.rotation += this.rotSpeed;
+                this.flipPhase += this.flipSpeed;
+
+                if (this.y > canvas.height + 35 || this.x > canvas.width + 45) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                // Efek daun berputar di udara (3D flip scale)
+                const scaleY = 0.35 + Math.abs(Math.cos(this.flipPhase)) * 0.65;
+                ctx.scale(1, scaleY);
+
+                // Tentukan warna sesuai scene (di scene Live latar gelap, daun lebih terang agar kontras)
+                let fillStyle;
+                if (currentScene === 'live') {
+                    if (this.shade === 'dark') fillStyle = `rgba(225, 225, 225, ${this.alpha * 0.75})`;
+                    else if (this.shade === 'grey') fillStyle = `rgba(160, 160, 160, ${this.alpha * 0.7})`;
+                    else fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.85})`;
+                } else {
+                    if (this.shade === 'dark') fillStyle = `rgba(15, 15, 15, ${this.alpha})`;
+                    else if (this.shade === 'grey') fillStyle = `rgba(95, 95, 95, ${this.alpha})`;
+                    else fillStyle = `rgba(255, 255, 255, ${this.alpha * 0.9})`;
+                }
+
+                ctx.fillStyle = fillStyle;
+                ctx.beginPath();
+
+                if (this.type === 'bamboo') {
+                    // Siluet Daun Bambu Runcing Elegan
+                    const len = this.size * 1.9;
+                    const wid = this.size * 0.42;
+                    ctx.moveTo(-len / 2, 0);
+                    ctx.quadraticCurveTo(0, -wid, len / 2, 0);
+                    ctx.quadraticCurveTo(0, wid, -len / 2, 0);
+                } else {
+                    // Siluet Kelopak / Daun Maple Minimalis
+                    const r = this.size * 0.85;
+                    ctx.moveTo(0, -r);
+                    ctx.quadraticCurveTo(r * 0.8, -r * 0.2, r * 0.45, r * 0.6);
+                    ctx.lineTo(0, r * 0.3);
+                    ctx.lineTo(-r * 0.45, r * 0.6);
+                    ctx.quadraticCurveTo(-r * 0.8, -r * 0.2, 0, -r);
+                }
+
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Kelas Kilatan Angin Katana Halus (Iaido Wind Breeze Arc)
+        class KatanaWindArc {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.active = false;
+                this.cooldown = Math.floor(Math.random() * 180) + 90;
+            }
+
+            spawn() {
+                this.active = true;
+                this.progress = 0;
+                this.speed = 0.022 + Math.random() * 0.015;
+                this.startX = Math.random() * canvas.width * 0.4;
+                this.startY = canvas.height * (0.18 + Math.random() * 0.64);
+                this.endX = this.startX + canvas.width * (0.45 + Math.random() * 0.35);
+                this.endY = this.startY + (Math.random() - 0.5) * 140;
+                this.ctrlX = (this.startX + this.endX) / 2;
+                this.ctrlY = this.startY - (40 + Math.random() * 60);
+            }
+
+            update() {
+                if (!this.active) {
+                    this.cooldown--;
+                    if (this.cooldown <= 0) this.spawn();
+                    return;
+                }
+                this.progress += this.speed;
+                if (this.progress >= 1.2) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                if (!this.active) return;
+                const alpha = Math.sin(Math.min(1, this.progress) * Math.PI) * 0.22;
+                if (alpha <= 0.01) return;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(this.startX, this.startY);
+                ctx.quadraticCurveTo(this.ctrlX, this.ctrlY, this.endX, this.endY);
+                ctx.strokeStyle = currentScene === 'live' 
+                    ? `rgba(255, 255, 255, ${alpha})` 
+                    : `rgba(25, 25, 25, ${alpha})`;
+                ctx.lineWidth = 1.6;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // Kelas Partikel Percikan Tinta Halus di Pinggiran (Mempertahankan Tekstur Referensi)
+        class InkDust {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                const side = Math.floor(Math.random() * 4);
+                if (side === 0) { this.x = Math.random() * canvas.width; this.y = Math.random() * (canvas.height * 0.16); }
+                else if (side === 1) { this.x = Math.random() * canvas.width; this.y = canvas.height - Math.random() * (canvas.height * 0.16); }
+                else if (side === 2) { this.x = Math.random() * (canvas.width * 0.16); this.y = Math.random() * canvas.height; }
+                else { this.x = canvas.width - Math.random() * (canvas.width * 0.16); this.y = Math.random() * canvas.height; }
+
+                this.radius = Math.random() * 3.2 + 0.7;
+                this.alpha = Math.random() * 0.65 + 0.2;
+                this.pulseOffset = Math.random() * Math.PI * 2;
+            }
+            draw(time) {
+                const a = this.alpha * (0.7 + 0.3 * Math.sin(time * 0.03 + this.pulseOffset));
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = currentScene === 'live' ? `rgba(255,255,255,${a * 0.5})` : `rgba(12,12,12,${a})`;
+                ctx.fill();
+            }
+        }
+
+        function initAtmosphere() {
+            leaves = [];
+            for (let i = 0; i < targetLeafCount; i++) {
+                leaves.push(new SamuraiLeaf(true));
+            }
+            inkDots = [];
+            const dotCount = Math.min(95, Math.floor((canvas.width * canvas.height) / 7000));
+            for (let i = 0; i < dotCount; i++) {
+                inkDots.push(new InkDust());
+            }
+            windArcs = [new KatanaWindArc(), new KatanaWindArc()];
+        }
+
+        let frameTime = 0;
+        function animateSamuraiCanvas() {
+            frameTime++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gambar percikan tinta pinggiran
+            for (let d of inkDots) d.draw(frameTime);
+
+            // Gambar kilatan angin katana halus
+            for (let w of windArcs) {
+                w.update();
+                w.draw();
+            }
+
+            // Gambar daun bambu & maple gugur
+            for (let leaf of leaves) {
+                leaf.update(frameTime);
+                leaf.draw();
+            }
+
+            requestAnimationFrame(animateSamuraiCanvas);
+        }
+
+        // Slider Intensitas Daun
+        const leafDensityInput = document.getElementById('input-leaf-density');
+        const leafCountLabel = document.getElementById('leaf-count-label');
+        leafDensityInput.addEventListener('input', (e) => {
+            targetLeafCount = parseInt(e.target.value, 10);
+            if (targetLeafCount < 30) leafCountLabel.innerText = 'Tenang';
+            else if (targetLeafCount < 60) leafCountLabel.innerText = 'Sedang';
+            else leafCountLabel.innerText = 'Badai Daun';
+
+            while (leaves.length < targetLeafCount) leaves.push(new SamuraiLeaf(true));
+            while (leaves.length > targetLeafCount) leaves.pop();
+        });
+
+        // =========================================================================
+        // 3. LOGIKA PERPINDAHAN SCENE & KUSTOMISASI TEKS
+        // =========================================================================
+        const scenes = {
+            offline: document.getElementById('scene-offline'),
+            starting: document.getElementById('scene-starting'),
+            brb: document.getElementById('scene-brb'),
+            live: document.getElementById('scene-live')
+        };
+
+        const paperBg = document.getElementById('paper-bg');
+        const liveCamPreview = document.getElementById('live-camera-preview');
+        const heavyInkBorder = document.getElementById('heavy-ink-border');
+        const ensoBackdrop = document.getElementById('enso-backdrop');
+        const customFieldsContainer = document.getElementById('custom-fields-container');
+        const timerControls = document.getElementById('timer-controls');
+        const liveControls = document.getElementById('live-controls');
+        const liveBgOptions = document.getElementById('live-bg-options');
+
+        function renderCustomFields(sceneName) {
+            customFieldsContainer.innerHTML = '';
+            timerControls.classList.add('hidden');
+            liveControls.classList.add('hidden');
+            liveBgOptions.classList.add('hidden');
+
+            if (sceneName === 'offline' || sceneName === 'starting' || sceneName === 'brb') {
+                if (sceneName === 'starting') timerControls.classList.remove('hidden');
+                const mainEl = document.getElementById(`${sceneName}-main-text`);
+                const subEl = document.getElementById(`${sceneName}-sub-text`);
+                const defaultTitle = sceneName === 'offline' ? 'OFFLINE' : (sceneName === 'starting' ? 'STARTING SOON' : 'BE RIGHT BACK');
+
+                customFieldsContainer.innerHTML = `
+                    <div>
+                        <span class="text-[11px] text-neutral-400 block mb-1">Judul Utama (Beranimasi)</span>
+                        <input type="text" id="edit-main" value="${mainEl.dataset.kinetic || mainEl.innerText}" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-neutral-400 block mb-1">Subjudul</span>
+                        <input type="text" id="edit-sub" value="${subEl.innerText}" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                    </div>
+                `;
+                document.getElementById('edit-main').addEventListener('input', (e) => {
+                    applyKineticText(mainEl, e.target.value || defaultTitle);
+                });
+                document.getElementById('edit-sub').addEventListener('input', (e) => {
+                    subEl.innerText = e.target.value;
+                });
+            } else if (sceneName === 'live') {
+                liveControls.classList.remove('hidden');
+                liveBgOptions.classList.remove('hidden');
+                customFieldsContainer.innerHTML = `
+                    <div>
+                        <span class="text-[11px] text-neutral-400 block mb-1">Judul Goal Bar</span>
+                        <input type="text" id="edit-goal-title" value="TAP LIKE GOAL" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-neutral-400 block mb-1">Angka Goal (Contoh: 7.5K / 10K)</span>
+                        <input type="text" id="edit-goal-count" value="7.5K / 10K" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-neutral-400 block mb-1">Teks Footer Bawah</span>
+                        <input type="text" id="edit-ticker" value="${document.getElementById('live-ticker-text').innerText}" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white">
+                    </div>
+                `;
+                document.getElementById('edit-goal-title').addEventListener('input', (e) => {
+                    document.getElementById('live-goal-title').innerHTML = `<i data-lucide="wind" class="w-3.5 h-3.5 text-white"></i> ${e.target.value}`;
+                    lucide.createIcons();
+                });
+                document.getElementById('edit-goal-count').addEventListener('input', (e) => {
+                    document.getElementById('live-goal-counter').innerText = e.target.value;
+                });
+                document.getElementById('edit-ticker').addEventListener('input', (e) => {
+                    document.getElementById('live-ticker-text').innerText = e.target.value;
+                });
+            }
+        }
+
+        function switchScene(sceneName) {
+            currentScene = sceneName;
+            Object.keys(scenes).forEach(key => {
+                if (key === sceneName) {
+                    scenes[key].classList.remove('hidden');
+                    // Putar ulang animasi huruf saat pindah scene
+                    const kineticEl = scenes[key].querySelector('[data-kinetic]');
+                    if (kineticEl) applyKineticText(kineticEl, kineticEl.dataset.kinetic);
+                } else {
+                    scenes[key].classList.add('hidden');
+                }
+            });
+
+            if (sceneName === 'live') {
+                paperBg.classList.add('opacity-0');
+                liveCamPreview.classList.remove('hidden');
+                ensoBackdrop.classList.add('hidden');
+                heavyInkBorder.style.opacity = '0.45';
+            } else {
+                paperBg.classList.remove('opacity-0');
+                liveCamPreview.classList.add('hidden');
+                ensoBackdrop.classList.remove('hidden');
+                heavyInkBorder.style.opacity = '1';
+            }
+
+            document.querySelectorAll('.scene-btn').forEach(btn => {
+                if (btn.dataset.scene === sceneName) {
+                    btn.className = 'scene-btn bg-white text-neutral-950 font-bold text-xs py-2 px-2.5 rounded-xl border border-white transition';
+                } else {
+                    btn.className = 'scene-btn bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2.5 rounded-xl border border-neutral-700 transition';
+                }
+            });
+
+            renderCustomFields(sceneName);
+        }
+
+        document.querySelectorAll('.scene-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchScene(btn.dataset.scene));
+        });
+
+        // =========================================================================
+        // 4. RASIO LAYAR, MODE BACKGROUND & CLEAN UI
+        // =========================================================================
+        const btnVertical = document.getElementById('ratio-vertical-btn');
+        const btnHorizontal = document.getElementById('ratio-horizontal-btn');
+
+        btnVertical.addEventListener('click', () => {
+            stage.classList.remove('ratio-16-9');
+            stage.classList.add('ratio-9-16');
+            btnVertical.className = 'bg-white text-neutral-950 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5';
+            btnHorizontal.className = 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5';
+            setTimeout(() => { resizeCanvas(); initAtmosphere(); }, 360);
+        });
+
+        btnHorizontal.addEventListener('click', () => {
+            stage.classList.remove('ratio-9-16');
+            stage.classList.add('ratio-16-9');
+            btnHorizontal.className = 'bg-white text-neutral-950 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5';
+            btnVertical.className = 'bg-neutral-800 text-neutral-300 hover:bg-neutral-700 font-bold text-xs py-2 px-2 rounded-xl flex items-center justify-center gap-1.5';
+            setTimeout(() => { resizeCanvas(); initAtmosphere(); }, 360);
+        });
+
+        // Mode Latar Scene Live
+        document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.bg-mode-btn').forEach(b => {
+                    b.className = 'bg-mode-btn bg-neutral-800 text-neutral-300 text-[11px] py-1.5 rounded-lg font-semibold';
+                });
+                btn.className = 'bg-mode-btn bg-neutral-700 text-white text-[11px] py-1.5 rounded-lg font-semibold';
+
+                const mode = btn.dataset.bg;
+                if (mode === 'preview') {
+                    stage.style.backgroundColor = '#000000';
+                    document.body.style.backgroundColor = '#0d0d0d';
+                    liveCamPreview.classList.remove('hidden');
+                } else if (mode === 'green') {
+                    stage.style.backgroundColor = '#00FF00';
+                    document.body.style.backgroundColor = '#00FF00';
+                    liveCamPreview.classList.add('hidden');
+                } else if (mode === 'transparent') {
+                    stage.style.backgroundColor = 'transparent';
+                    document.body.style.backgroundColor = 'transparent';
+                    liveCamPreview.classList.add('hidden');
+                }
+            });
+        });
+
+        // Update Username
+        document.getElementById('input-username').addEventListener('input', (e) => {
+            const val = e.target.value || '@USERNAME.LIVE';
+            document.querySelectorAll('.tiktok-handle').forEach(el => el.innerText = val);
+        });
+
+        // Top Supporter & Goal Bar
+        document.getElementById('input-gifter').addEventListener('input', (e) => {
+            document.getElementById('live-top-gifter').innerText = e.target.value || '@Supporter';
+        });
+
+        document.getElementById('input-goal-percent').addEventListener('input', (e) => {
+            const pct = e.target.value;
+            document.getElementById('goal-percent-label').innerText = pct + '%';
+            document.getElementById('live-goal-fill').style.width = pct + '%';
+        });
+
+        // Countdown Timer
+        let totalSeconds = 300;
+        let timerInterval = null;
+        const countdownDisplay = document.getElementById('countdown-display');
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            countdownDisplay.innerText = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        document.getElementById('reset-timer-btn').addEventListener('click', () => {
+            const mins = Math.max(1, Math.min(60, parseInt(document.getElementById('input-minutes').value, 10) || 5));
+            totalSeconds = mins * 60;
+            updateTimerDisplay();
+            startCountdown();
+        });
+
+        // Toggle Hide/Show UI (Clean Mode)
+        const controlPanel = document.getElementById('control-panel');
+        const togglePanelBtn = document.getElementById('toggle-panel-btn');
+        const toggleBtnLabel = document.getElementById('toggle-btn-label');
+        let panelVisible = true;
+
+        function toggleUI() {
+            panelVisible = !panelVisible;
+            if (panelVisible) {
+                controlPanel.classList.remove('opacity-0', 'pointer-events-none', '-translate-x-6');
+                togglePanelBtn.classList.remove('opacity-30', 'hover:opacity-100');
+                toggleBtnLabel.innerText = 'Sembunyikan UI';
+            } else {
+                controlPanel.classList.add('opacity-0', 'pointer-events-none', '-translate-x-6');
+                togglePanelBtn.classList.add('opacity-30', 'hover:opacity-100');
+                toggleBtnLabel.innerText = 'Tampilkan UI';
+            }
+        }
+
+        togglePanelBtn.addEventListener('click', toggleUI);
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'h' && document.activeElement.tagName !== 'INPUT') {
+                toggleUI();
+            }
+        });
+
+        // Fullscreen Button
+        document.getElementById('fullscreen-btn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        // Inisialisasi Awal
+        window.onload = () => {
+            resizeCanvas();
+            initAtmosphere();
+            animateSamuraiCanvas();
+            switchScene('offline');
+            startCountdown();
+        };
+    </script>
+</body>
+</html>
